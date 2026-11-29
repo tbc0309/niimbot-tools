@@ -1,0 +1,50 @@
+name: Release
+
+on:
+
+  push:
+
+    tags: ['v*']
+
+permissions:
+
+  contents: write
+
+jobs:
+
+  release:
+
+    runs-on: windows-latest
+
+    steps:
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build and test
+
+        shell: pwsh
+
+        run: |
+
+          ./build.ps1 -Version "$($env:GITHUB_REF_NAME.TrimStart('v'))"
+
+          ./test.ps1
+
+      - name: Publish release
+
+        shell: pwsh
+
+        env:
+
+          GH_TOKEN: ${{ github.token }}
+
+        run: |
+          $assets = @(Get-ChildItem artifacts/dist -File | Where-Object { $_.Extension -eq ".exe" -or $_.Name -eq "SHA256SUMS.txt" } | ForEach-Object FullName)
+          gh release view "$env:GITHUB_REF_NAME" --json id 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload "$env:GITHUB_REF_NAME" @assets --clobber
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            gh release edit "$env:GITHUB_REF_NAME" --title "$env:GITHUB_REF_NAME" --notes-file docs/release-notes.md
+          } else {
+            gh release create "$env:GITHUB_REF_NAME" @assets --title "$env:GITHUB_REF_NAME" --notes-file docs/release-notes.md --verify-tag
+          }

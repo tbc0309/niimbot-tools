@@ -1,0 +1,120 @@
+[
+  {
+    "path": "niimbot_netal.dll",
+    "originalLength": 9008816,
+    "patchedLength": 9009664,
+    "originalHash": "a1e58941703079b450e4814a11fedcb90815ce82e99563894954fe57aa9ec62f",
+    "patchedHash": "d1f2a73241da093921b8a879273e939267a000ada7a63d2ef9f994373fd22bb1",
+    "parts": [
+      {
+        "offset": 302,
+        "before": "Bw==",
+        "after": "CA=="
+      },
+      {
+        "offset": 325,
+        "before": "PA==",
+        "after": "Pg=="
+      },
+      {
+        "offset": 377,
+        "before": "EA==",
+        "after": "IA=="
+      },
+      {
+        "offset": 840,
+        "before": "AAAAAAA=",
+        "after": "LmRtMjQ="
+      },
+      {
+        "offset": 848,
+        "before": "AA==",
+        "after": "Hw=="
+      },
+      {
+        "offset": 853,
+        "before": "AAA=",
+        "after": "EIo="
+      },
+      {
+        "offset": 857,
+        "before": "AA==",
+        "after": "Ag=="
+      },
+      {
+        "offset": 861,
+        "before": "AAA=",
+        "after": "eIk="
+      },
+      {
+        "offset": 876,
+        "before": "AA==",
+        "after": "IA=="
+      },
+      {
+        "offset": 879,
+        "before": "AA==",
+        "after": "YA=="
+      },
+      {
+        "offset": 218492,
+        "before": "IA==",
+        "after": "fw=="
+      },
+      {
+        "offset": 218957,
+        "before": "IA==",
+        "after": "fw=="
+      },
+      {
+        "offset": 219095,
+        "before": "BecK",
+        "after": "JayG"
+      },
+      {
+        "offset": 618578,
+        "before": "Nw==",
+        "after": "Rw=="
+      },
+      {
+        "offset": 9009152,
+        "before": "AAAAAAAAAAAAAA==",
+        "after": "QYP9IHUUx4FIAQ=="
+      },
+      {
+        "offset": 9009164,
+        "before": "AA==",
+        "after": "CA=="
+      },
+      {
+        "offset": 9009168,
+        "before": "AAAAAA==",
+        "after": "x4FEAQ=="
+      },
+      {
+        "offset": 9009174,
+        "before": "AAAAAAAAAAAA",
+        "after": "/////+nBOoT/"
+      }
+    ]
+  },
+  {
+    "path": "data\\app.so",
+    "originalLength": 26461088,
+    "patchedLength": 26461088,
+    "originalHash": "a3b760b56884b27d4a7c39bfbaea9244bb56a78a8d5208d0a83d3e16b773b289",
+    "patchedHash": "eeb4f728f038b11739970c309f155dfdb111d874c18fa5011a9d4517a9919e36",
+    "parts": [
+      {
+        "offset": 7938548,
+        "before": "cDuFNww=",
+        "after": "pytTBxw="
+      },
+      {
+        "offset": 7938560,
+        "before": "UERGNDE3AAAAAAAAAAA=",
+        "after": "REFUQV9NQVRSSVhfMjQ="
+      }
+    ]
+  }
+]
