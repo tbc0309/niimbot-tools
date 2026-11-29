@@ -4,7 +4,7 @@ Only the following NIIMBOT 4.2.8 Windows x64 build is supported. A version label
 
 | File | Original SHA-256 | Patched SHA-256 |
 | --- | --- | --- |
-| niimbot_netal.dll | a1e58941703079b450e4814a11fedcb90815ce82e99563894954fe57aa9ec62f | aab5dc5501c92a61f93ec8d4b48a3907025f76f4fbdf36283c30f30e8fc0e57d |
+| niimbot_netal.dll | a1e58941703079b450e4814a11fedcb90815ce82e99563894954fe57aa9ec62f | ac011c401dc42577cbc4bb116e4f95d2364ab71f3d9361495c7f986c8e8727d2 |
 | data/app.so | a3b760b56884b27d4a7c39bfbaea9244bb56a78a8d5208d0a83d3e16b773b289 | e6073ca53b8f87ea783faf2f081bd10f5244fc47714923f1f55767a25d55149d |
 
 ## Implementation
@@ -37,4 +37,4 @@ Native renders at correction levels 0, 1, 2 and 3 decode to the same payload. Le
 
 ## Framed inversion
 
-For correction level 2, the encoder adds black quiet space, compacts the RGB buffer to an overall 29x28 module canvas, and paints a white frame: 2 modules on the left, 1 on the other three sides, with a 1-module black gap around the 24x24 core. Only the bitmap is decorated; encoded rows and columns remain 24x24. All 576 sampled core modules are inverse complements of the normal symbol. Native and official-editor screen outputs decode to the original payload. The displayed frame follows the element's outer-box scaling; physical print output remains untested.
+Correction level 2 adds a black frame directly around the inverted 24x24 core: 2 modules on the left and 1 on the top, right and bottom. The bitmap is compacted to a 27x26 module canvas. No white outer frame or separate gap is added. Encoded rows and columns remain 24x24; all 576 sampled core modules are inverse complements of the normal symbol. Native and official-editor screen outputs decode to the original payload. Physical print output remains untested.

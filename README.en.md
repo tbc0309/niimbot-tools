@@ -27,7 +27,7 @@ templates. Preview thumbnails are not live barcode rendering.
 
 ## Inverted Data Matrix
 
-For DATA_MATRIX_24, choose **反色** (the last correction-level option) for inverted modules. Choose **反色+边框** (the third option) for a white frame with a double-width left edge. Low and medium remain normal. QR_CODE retains its original High correction level. Inversion is stored as `correctLevel=3`, framed inversion as `correctLevel=2` and preserved in JCPS exports.
+For DATA_MATRIX_24, choose **反色** (the last correction-level option) for inverted modules. Choose **反色+边框** (the third option) for a black frame directly surrounding the inverted code with a double-width left edge. Low and medium remain normal. QR_CODE retains its original High correction level. Inversion is stored as `correctLevel=3`, framed inversion as `correctLevel=2` and preserved in JCPS exports.
 
 ## Screenshots
 

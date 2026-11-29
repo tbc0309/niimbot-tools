@@ -58,7 +58,8 @@ static class Program
                         var original = File.ReadAllBytes(Path.Combine(args[1], "original", legacy.path));
                         File.WriteAllBytes(Path.Combine(root, legacy.path), Engine.Patched(legacy, original));
                     }
-                    if (!Engine.Inspect(root).All(x => x == "legacy"))
+                    if (!Engine.Inspect(root).All(x => x == "legacy" || x == "patched") ||
+                        !Engine.Inspect(root).Any(x => x == "legacy"))
                         throw new Exception("Compatible patch recognition failed");
                     Engine.Change(root, true, false);
                     if (!Engine.Inspect(root).All(x => x == "patched"))
