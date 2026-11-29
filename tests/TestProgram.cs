@@ -60,7 +60,7 @@ internal static class TestProgram
         var real = Engine.Specs;
         Assert(real.Length == 2 && real.All(s => s.originalHash.Length == 64 && s.patchedHash.Length == 64),
                "Embedded patch definitions missing.");
-        foreach (var spec in real)
+        foreach (var spec in real.Concat(Engine.LegacySpecs))
             Assert(spec.parts.All(p => p.offset >= 0 && p.offset + Convert.FromBase64String(p.after).Length <=
                                                             spec.patchedLength),
                    "Embedded patch offset outside image.");
@@ -139,12 +139,12 @@ internal static class TestProgram
             { "templateVersion", "1.7.0.0" },
             { "width", 50.0 },
             { "height", 12.0 },
-            { "elements", "[{\"type\":\"qrcode\",\"codeType\":33,\"value\":\"DEMO-123\"}]" },
+            { "elements", "[{\"type\":\"qrcode\",\"codeType\":34,\"correctLevel\":3,\"value\":\"DEMO-123\"},{\"type\":\"qrcode\",\"codeType\":34,\"correctLevel\":2,\"value\":\"FRAME-123\"}]" },
             { "margin", "[0,0,0,0]" },
             { "thumbnail", "" }
         };
         var model = Data.Model(row);
-        Assert(Data.Rows(model["elements"]).Count == 1, "Element array decoding failed.");
+        Assert(Data.Rows(model["elements"]).Count == 2, "Element array decoding failed.");
         Assert(row["elements"] is string, "Normalizing export must not mutate source row.");
         var snapshot = new Dictionary<string, object>();
         var first = Export.Write(row, root, false, root, snapshot);
@@ -160,6 +160,11 @@ internal static class TestProgram
                 var loaded = Data.Json().Deserialize<Dictionary<string, object>>(reader.ReadToEnd());
                 Assert(Data.S(loaded, "name") == Data.S(row, "name"), "Unicode template name changed.");
                 Assert(Data.S(loaded, "templateVersion") == "1.7.0.0", "Template version lost.");
+                Assert(Data.S(Data.Rows(loaded["elements"])[1], "correctLevel") == "2",
+                       "Framed inversion state lost during JCPS export.");
+                var element = Data.Rows(loaded["elements"])[0];
+                Assert(Data.S(element, "codeType") == "34" && Data.S(element, "correctLevel") == "3",
+                       "Fixed matrix inversion state lost during JCPS export.");
                 Assert(Data.S(Data.Rows(loaded["elements"])[0], "value") == "DEMO-123",
                        "Barcode content changed.");
             }

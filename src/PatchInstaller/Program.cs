@@ -51,17 +51,20 @@ static class Program
                 if (!Engine.Inspect(root).All(x => x == "patched"))
                     throw new Exception("Global upgrade failed");
                 Engine.Change(root, false, false);
-                foreach (var legacy in Engine.LegacySpecs)
+                for (int legacyIndex = 0; legacyIndex < Engine.LegacySpecs.Length; legacyIndex += 2)
                 {
-                    var original = File.ReadAllBytes(Path.Combine(args[1], "original", legacy.path));
-                    File.WriteAllBytes(Path.Combine(root, legacy.path), Engine.Patched(legacy, original));
+                    foreach (var legacy in Engine.LegacySpecs.Skip(legacyIndex).Take(2))
+                    {
+                        var original = File.ReadAllBytes(Path.Combine(args[1], "original", legacy.path));
+                        File.WriteAllBytes(Path.Combine(root, legacy.path), Engine.Patched(legacy, original));
+                    }
+                    if (!Engine.Inspect(root).All(x => x == "legacy"))
+                        throw new Exception("Compatible patch recognition failed");
+                    Engine.Change(root, true, false);
+                    if (!Engine.Inspect(root).All(x => x == "patched"))
+                        throw new Exception("Compatible patch upgrade failed");
+                    Engine.Change(root, false, false);
                 }
-                if (!Engine.Inspect(root).All(x => x == "legacy"))
-                    throw new Exception("Legacy recognition failed");
-                Engine.Change(root, true, false);
-                if (!Engine.Inspect(root).All(x => x == "patched"))
-                    throw new Exception("Legacy upgrade failed");
-                Engine.Change(root, false, false);
                 bool rolledBack = false;
                 using (var locked = new FileStream(Path.Combine(root, Engine.Specs[1].path), FileMode.Open,
                                                    FileAccess.Read, FileShare.Read))
@@ -96,7 +99,7 @@ static class Program
                     throw new Exception("Tamper guard failed");
                 File.WriteAllText(Path.Combine(args[1], "result.txt"),
                                   "PASS: install, repeat install, restore original, upgrade global and " +
-                                  "legacy PDF417 patches, rollback first " +
+                                      "legacy PDF417 patches, rollback first " +
                                       "file when second file is locked, reject unknown file without " +
                                       "changing companion file.");
                 return 0;

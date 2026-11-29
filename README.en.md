@@ -25,6 +25,10 @@ Resource sidecars preserve available local references and files; they do not
 guarantee portable resource rebinding or reconstruction of arbitrary Excel-bound
 templates. Preview thumbnails are not live barcode rendering.
 
+## Inverted Data Matrix
+
+For DATA_MATRIX_24, choose **反色** (the last correction-level option) for inverted modules. Choose **反色+边框** (the third option) for a white frame with a double-width left edge. Low and medium remain normal. QR_CODE retains its original High correction level. Inversion is stored as `correctLevel=3`, framed inversion as `correctLevel=2` and preserved in JCPS exports.
+
 ## Screenshots
 
 Demo templates are shown with actual local paths; the Windows username is masked.

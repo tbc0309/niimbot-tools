@@ -43,7 +43,7 @@ class PatchForm : Form
                                       Font = new Font(Font.FontFamily, 20, FontStyle.Bold), AutoSize = true },
                           0, 0);
         root.Controls.Add(new Label { Text = "适用 NIIMBOT 4.2.8 · Windows x64\r\n将 AZTEC 替换为固定 " +
-                                             "24×24；原 DATA_MATRIX 保留自动尺寸。",
+                                             "24×24，支持反色及边框；原 DATA_MATRIX 保留自动尺寸。",
                                       Dock = DockStyle.Fill, ForeColor = Color.FromArgb(71, 84, 103) },
                           0, 1);
         var row = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3, RowCount = 1 };
@@ -120,7 +120,7 @@ class PatchForm : Form
         {
             var states = Engine.Inspect(path.Text);
             bool valid = states.All(x => x != "unknown");
-            status.Text = states.All(x => x == "patched")    ? "已安装可选择 24×24 的菜单补丁"
+            status.Text = states.All(x => x == "patched")    ? "已安装 24×24 反色及边框补丁"
                           : states.All(x => x == "original") ? "检测到兼容的官方原版"
                           : states.Contains("global")        ? "检测到先前的全局 24×24 补丁"
                           : valid                            ? "检测到兼容文件，可安装或恢复"
